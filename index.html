@@ -430,6 +430,46 @@
                     <span class="info-value">Cargando...</span>
                 </div>
             </div>
+            <div id="gpu-stats" style="margin-top: 1rem;"></div>
+        </div>
+
+        <!-- Temperaturas -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">🌡️</span>
+                <span class="card-title">Temperaturas</span>
+            </div>
+            <div class="info-grid" id="temps-list">
+                <div class="info-item">
+                    <span class="info-value">Cargando...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ventiladores -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">🌀</span>
+                <span class="card-title">Ventiladores</span>
+            </div>
+            <div class="info-grid" id="fans-list">
+                <div class="info-item">
+                    <span class="info-value">Cargando...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Procesos de red -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">📡</span>
+                <span class="card-title">Procesos de Red</span>
+            </div>
+            <div class="process-list" id="net-proc-list">
+                <div class="process-item">
+                    <span class="process-name">Cargando...</span>
+                </div>
+            </div>
         </div>
 
         <!-- Discos -->
@@ -518,6 +558,65 @@
             `).join('');
         }
 
+        function renderGPUStats(stats) {
+            const container = document.getElementById('gpu-stats');
+            if (!stats) {
+                container.innerHTML = '';
+                return;
+            }
+            let html = '<div class="detail-row"><span class="detail-label">Uso</span><span class="detail-value">' + stats.load + '%</span></div>';
+            if (stats.temp) html += '<div class="detail-row"><span class="detail-label">Temp</span><span class="detail-value">' + stats.temp + '°C</span></div>';
+            if (stats.memory_used && stats.memory_total) {
+                html += '<div class="detail-row"><span class="detail-label">VRAM</span><span class="detail-value">' + (stats.memory_used/1024).toFixed(1) + '/' + (stats.memory_total/1024).toFixed(1) + ' GB (' + stats.memory_percent + '%)</span></div>';
+            }
+            if (stats.fan_rpm) html += '<div class="detail-row"><span class="detail-label">Fan</span><span class="detail-value">' + stats.fan_rpm + ' RPM</span></div>';
+            if (stats.clock) html += '<div class="detail-row"><span class="detail-label">Clock</span><span class="detail-value">' + stats.clock + ' MHz</span></div>';
+            if (stats.power) html += '<div class="detail-row"><span class="detail-label">Potencia</span><span class="detail-value">' + stats.power + ' W</span></div>';
+            container.innerHTML = html;
+        }
+
+        function renderTemps(temps) {
+            const container = document.getElementById('temps-list');
+            if (!temps || temps.length === 0) {
+                container.innerHTML = '<div class="info-item"><span class="info-value">No disponibles</span></div>';
+                return;
+            }
+            container.innerHTML = temps.map(t => `
+                <div class="info-item">
+                    <span class="info-value">${t.value}°C</span>
+                    <span class="info-label">${t.hardware} — ${t.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderFans(fans) {
+            const container = document.getElementById('fans-list');
+            if (!fans || fans.length === 0) {
+                container.innerHTML = '<div class="info-item"><span class="info-value">No disponibles</span></div>';
+                return;
+            }
+            container.innerHTML = fans.map(f => `
+                <div class="info-item">
+                    <span class="info-value">${f.value} RPM</span>
+                    <span class="info-label">${f.hardware} — ${f.name}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderNetProcs(procs) {
+            const list = document.getElementById('net-proc-list');
+            if (!procs || procs.length === 0) {
+                list.innerHTML = '<div class="process-item"><span class="process-name">Sin conexiones</span></div>';
+                return;
+            }
+            list.innerHTML = procs.map(p => `
+                <div class="process-item">
+                    <span class="process-name" title="${p.name}">${p.name}</span>
+                    <span class="process-mem">${p.connections} conn</span>
+                </div>
+            `).join('');
+        }
+
         function renderDisks(disks) {
             const container = document.getElementById('disk-info');
             if (disks.length === 0) {
@@ -574,6 +673,16 @@
 
                 // GPU
                 renderGPU(data.gpu);
+                renderGPUStats(data.sensors.gpu);
+
+                // Temperaturas
+                renderTemps(data.sensors.temps);
+
+                // Ventiladores
+                renderFans(data.sensors.fans);
+
+                // Procesos de red
+                renderNetProcs(data.network_processes);
 
                 // Disks
                 renderDisks(data.disks);
