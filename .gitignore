@@ -1,1 +1,7 @@
 ﻿__pycache__/
+lhmm/
+*.dll
+*.pdb
+*.exe
+*.config
+*.xml
