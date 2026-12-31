@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .status {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 0.5rem;
+        }
+
+        .status.online {
+            color: #4ade80;
+        }
+
+        .status.offline {
+            color: #f87171;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-fill.cpu {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .progress-fill.ram {
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+        }
+
+        .progress-fill.disk {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #888;
+        }
+
+        .detail-value {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .uptime-card {
+            grid-column: 1 / -1;
+        }
+
+        .uptime-value {
+            font-size: 1.8rem;
+            font-family: 'Courier New', monospace;
+            color: #4ade80;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>PC Dashboard</h1>
+        <div class="status" id="status">Conectando...</div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">🔥</span>
+                <span class="card-title">CPU</span>
+            </div>
+            <div class="stat-value" id="cpu-value">--</div>
+            <div class="stat-label">Uso actual</div>
+            <div class="progress-bar">
+                <div class="progress-fill cpu" id="cpu-bar" style="width: 0%"></div>
+            </div>
+            <div style="margin-top: 1rem;">
+                <div class="detail-row">
+                    <span class="detail-label">Frecuencia</span>
+                    <span class="detail-value" id="cpu-freq">--</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Núcleos</span>
+                    <span class="detail-value" id="cpu-cores">--</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">💾</span>
+                <span class="card-title">RAM</span>
+            </div>
+            <div class="stat-value" id="ram-value">--</div>
+            <div class="stat-label">Memoria usada</div>
+            <div class="progress-bar">
+                <div class="progress-fill ram" id="ram-bar" style="width: 0%"></div>
+            </div>
+            <div style="margin-top: 1rem;">
+                <div class="detail-row">
+                    <span class="detail-label">Usada</span>
+                    <span class="detail-value" id="ram-used">--</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Total</span>
+                    <span class="detail-value" id="ram-total">--</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">💿</span>
+                <span class="card-title">Disco</span>
+            </div>
+            <div class="stat-value" id="disk-value">--</div>
+            <div class="stat-label">Espacio usado</div>
+            <div class="progress-bar">
+                <div class="progress-fill disk" id="disk-bar" style="width: 0%"></div>
+            </div>
+            <div style="margin-top: 1rem;">
+                <div class="detail-row">
+                    <span class="detail-label">Usado</span>
+                    <span class="detail-value" id="disk-used">--</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Total</span>
+                    <span class="detail-value" id="disk-total">--</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card uptime-card">
+            <div class="card-header">
+                <span class="card-icon">⏱️</span>
+                <span class="card-title">Tiempo encendido</span>
+            </div>
+            <div class="uptime-value" id="uptime">--</div>
+        </div>
+    </div>
+
+    <script>
+        const statusEl = document.getElementById('status');
+        
+        function formatBytes(bytes) {
+            const gb = bytes / (1024 * 1024 * 1024);
+            return gb.toFixed(1) + ' GB';
+        }
+
+        function formatUptime(seconds) {
+            const days = Math.floor(seconds / 86400);
+            const hours = Math.floor((seconds % 86400) / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            return `${days}d ${hours}h ${mins}m`;
+        }
+
+        async function fetchStats() {
+            try {
+                const res = await fetch('/api/stats');
+                const data = await res.json();
+                
+                statusEl.textContent = 'Conectado';
+                statusEl.className = 'status online';
+
+                // CPU
+                document.getElementById('cpu-value').textContent = data.cpu.percent.toFixed(1) + '%';
+                document.getElementById('cpu-bar').style.width = data.cpu.percent + '%';
+                document.getElementById('cpu-freq').textContent = (data.cpu.freq / 1000).toFixed(2) + ' GHz';
+                document.getElementById('cpu-cores').textContent = data.cpu.cores;
+
+                // RAM
+                document.getElementById('ram-value').textContent = data.ram.percent.toFixed(1) + '%';
+                document.getElementById('ram-bar').style.width = data.ram.percent + '%';
+                document.getElementById('ram-used').textContent = formatBytes(data.ram.used);
+                document.getElementById('ram-total').textContent = formatBytes(data.ram.total);
+
+                // Disk
+                document.getElementById('disk-value').textContent = data.disk.percent.toFixed(1) + '%';
+                document.getElementById('disk-bar').style.width = data.disk.percent + '%';
+                document.getElementById('disk-used').textContent = formatBytes(data.disk.used);
+                document.getElementById('disk-total').textContent = formatBytes(data.disk.total);
+
+                // Uptime
+                document.getElementById('uptime').textContent = formatUptime(data.uptime);
+
+            } catch (e) {
+                statusEl.textContent = 'Desconectado - Ejecuta server.py';
+                statusEl.className = 'status offline';
+            }
+        }
+
+        fetchStats();
+        setInterval(fetchStats, 2000);
+    </script>
+</body>
+</html>
