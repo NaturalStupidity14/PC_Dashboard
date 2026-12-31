@@ -39,19 +39,14 @@
             margin-top: 0.5rem;
         }
 
-        .status.online {
-            color: #4ade80;
-        }
-
-        .status.offline {
-            color: #f87171;
-        }
+        .status.online { color: #4ade80; }
+        .status.offline { color: #f87171; }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 1.5rem;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
@@ -76,9 +71,7 @@
             margin-bottom: 1rem;
         }
 
-        .card-icon {
-            font-size: 1.5rem;
-        }
+        .card-icon { font-size: 1.5rem; }
 
         .card-title {
             font-size: 1.1rem;
@@ -112,17 +105,9 @@
             transition: width 0.5s ease;
         }
 
-        .progress-fill.cpu {
-            background: linear-gradient(90deg, #667eea, #764ba2);
-        }
-
-        .progress-fill.ram {
-            background: linear-gradient(90deg, #f093fb, #f5576c);
-        }
-
-        .progress-fill.disk {
-            background: linear-gradient(90deg, #4facfe, #00f2fe);
-        }
+        .progress-fill.cpu { background: linear-gradient(90deg, #667eea, #764ba2); }
+        .progress-fill.ram { background: linear-gradient(90deg, #f093fb, #f5576c); }
+        .progress-fill.disk { background: linear-gradient(90deg, #4facfe, #00f2fe); }
 
         .detail-row {
             display: flex;
@@ -132,22 +117,12 @@
             font-size: 0.9rem;
         }
 
-        .detail-row:last-child {
-            border-bottom: none;
-        }
+        .detail-row:last-child { border-bottom: none; }
 
-        .detail-label {
-            color: #888;
-        }
+        .detail-label { color: #888; }
+        .detail-value { color: #fff; font-weight: 500; }
 
-        .detail-value {
-            color: #fff;
-            font-weight: 500;
-        }
-
-        .uptime-card {
-            grid-column: 1 / -1;
-        }
+        .uptime-card { grid-column: 1 / -1; }
 
         .uptime-value {
             font-size: 1.8rem;
@@ -155,14 +130,159 @@
             color: #4ade80;
         }
 
+        /* Cores de CPU */
+        .cores-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 4px;
+            margin-top: 1rem;
+        }
+
+        .core-bar {
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .core-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, #667eea, #764ba2);
+            transition: height 0.3s ease;
+        }
+
+        .core-label {
+            position: absolute;
+            top: 2px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.6rem;
+            color: #888;
+        }
+
+        /* Red */
+        .network-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .network-stat {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .network-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        .network-value.upload { color: #4ade80; }
+        .network-value.download { color: #60a5fa; }
+
+        .network-label {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 0.25rem;
+        }
+
+        /* Procesos */
+        .process-list {
+            margin-top: 1rem;
+        }
+
+        .process-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+        }
+
+        .process-item:last-child { border-bottom: none; }
+
+        .process-name {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-right: 1rem;
+        }
+
+        .process-mem {
+            color: #f093fb;
+            font-weight: 500;
+            min-width: 70px;
+            text-align: right;
+        }
+
+        /* Info del sistema */
+        .info-grid {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-item:last-child { border-bottom: none; }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 0.9rem;
+            color: #fff;
+            margin-top: 0.25rem;
+        }
+
+        /* GPU y Discos */
+        .gpu-card, .disk-card {
+            grid-column: span 1;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.ssd {
+            background: rgba(74, 222, 128, 0.2);
+            color: #4ade80;
+        }
+
+        .badge.hdd {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
         @keyframes pulse {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.5; }
         }
 
-        .loading {
-            animation: pulse 1.5s infinite;
-        }
+        .loading { animation: pulse 1.5s infinite; }
     </style>
 </head>
 <body>
@@ -172,6 +292,7 @@
     </div>
 
     <div class="grid">
+        <!-- CPU -->
         <div class="card">
             <div class="card-header">
                 <span class="card-icon">🔥</span>
@@ -182,6 +303,7 @@
             <div class="progress-bar">
                 <div class="progress-fill cpu" id="cpu-bar" style="width: 0%"></div>
             </div>
+            <div class="cores-grid" id="cores-grid"></div>
             <div style="margin-top: 1rem;">
                 <div class="detail-row">
                     <span class="detail-label">Frecuencia</span>
@@ -194,6 +316,7 @@
             </div>
         </div>
 
+        <!-- RAM -->
         <div class="card">
             <div class="card-header">
                 <span class="card-icon">💾</span>
@@ -216,10 +339,11 @@
             </div>
         </div>
 
+        <!-- Disco -->
         <div class="card">
             <div class="card-header">
                 <span class="card-icon">💿</span>
-                <span class="card-title">Disco</span>
+                <span class="card-title">Disco C:</span>
             </div>
             <div class="stat-value" id="disk-value">--</div>
             <div class="stat-label">Espacio usado</div>
@@ -238,6 +362,90 @@
             </div>
         </div>
 
+        <!-- Red -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">🌐</span>
+                <span class="card-title">Red</span>
+            </div>
+            <div class="network-row">
+                <div class="network-stat">
+                    <div class="network-value download" id="net-down">--</div>
+                    <div class="network-label">Descarga</div>
+                </div>
+                <div class="network-stat">
+                    <div class="network-value upload" id="net-up">--</div>
+                    <div class="network-label">Subida</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Procesos -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">📊</span>
+                <span class="card-title">Top Procesos</span>
+            </div>
+            <div class="process-list" id="process-list">
+                <div class="process-item">
+                    <span class="process-name">Cargando...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info del Sistema -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-icon">🖥️</span>
+                <span class="card-title">Sistema</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">CPU</span>
+                    <span class="info-value" id="sys-cpu">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Placa Base</span>
+                    <span class="info-value" id="sys-board">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">BIOS</span>
+                    <span class="info-value" id="sys-bios">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Windows</span>
+                    <span class="info-value" id="sys-os">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- GPU -->
+        <div class="card gpu-card">
+            <div class="card-header">
+                <span class="card-icon">🎮</span>
+                <span class="card-title">GPU</span>
+            </div>
+            <div class="info-grid" id="gpu-info">
+                <div class="info-item">
+                    <span class="info-value">Cargando...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discos -->
+        <div class="card disk-card">
+            <div class="card-header">
+                <span class="card-icon">💾</span>
+                <span class="card-title">Discos</span>
+            </div>
+            <div class="info-grid" id="disk-info">
+                <div class="info-item">
+                    <span class="info-value">Cargando...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Uptime -->
         <div class="card uptime-card">
             <div class="card-header">
                 <span class="card-icon">⏱️</span>
@@ -251,8 +459,16 @@
         const statusEl = document.getElementById('status');
         
         function formatBytes(bytes) {
-            const gb = bytes / (1024 * 1024 * 1024);
-            return gb.toFixed(1) + ' GB';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+            return (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
+        }
+
+        function formatSpeed(bytesPerSec) {
+            if (bytesPerSec < 1024) return bytesPerSec.toFixed(0) + ' B/s';
+            if (bytesPerSec < 1024 * 1024) return (bytesPerSec / 1024).toFixed(1) + ' KB/s';
+            return (bytesPerSec / (1024 * 1024)).toFixed(1) + ' MB/s';
         }
 
         function formatUptime(seconds) {
@@ -260,6 +476,60 @@
             const hours = Math.floor((seconds % 86400) / 3600);
             const mins = Math.floor((seconds % 3600) / 60);
             return `${days}d ${hours}h ${mins}m`;
+        }
+
+        function renderCores(perCore) {
+            const grid = document.getElementById('cores-grid');
+            if (grid.children.length !== perCore.length) {
+                grid.innerHTML = perCore.map((_, i) => `
+                    <div class="core-bar">
+                        <div class="core-fill" id="core-${i}" style="height: 0%"></div>
+                        <div class="core-label">${i}</div>
+                    </div>
+                `).join('');
+            }
+            perCore.forEach((val, i) => {
+                const el = document.getElementById(`core-${i}`);
+                if (el) el.style.height = val + '%';
+            });
+        }
+
+        function renderProcesses(procs) {
+            const list = document.getElementById('process-list');
+            list.innerHTML = procs.map(p => `
+                <div class="process-item">
+                    <span class="process-name" title="${p.name}">${p.name}</span>
+                    <span class="process-mem">${formatBytes(p.memory)}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderGPU(gpus) {
+            const container = document.getElementById('gpu-info');
+            if (gpus.length === 0) {
+                container.innerHTML = '<div class="info-item"><span class="info-value">No detectada</span></div>';
+                return;
+            }
+            container.innerHTML = gpus.map(gpu => `
+                <div class="info-item">
+                    <span class="info-value">${gpu.name}</span>
+                    <span class="info-label">${gpu.resolution} @ ${gpu.refresh}Hz · ${gpu.vram}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderDisks(disks) {
+            const container = document.getElementById('disk-info');
+            if (disks.length === 0) {
+                container.innerHTML = '<div class="info-item"><span class="info-value">No detectado</span></div>';
+                return;
+            }
+            container.innerHTML = disks.map(disk => `
+                <div class="info-item">
+                    <span class="info-value">${disk.model}</span>
+                    <span class="info-label">${disk.size} <span class="badge ${disk.type.toLowerCase()}">${disk.type}</span></span>
+                </div>
+            `).join('');
         }
 
         async function fetchStats() {
@@ -275,6 +545,7 @@
                 document.getElementById('cpu-bar').style.width = data.cpu.percent + '%';
                 document.getElementById('cpu-freq').textContent = (data.cpu.freq / 1000).toFixed(2) + ' GHz';
                 document.getElementById('cpu-cores').textContent = data.cpu.cores;
+                renderCores(data.cpu.per_core);
 
                 // RAM
                 document.getElementById('ram-value').textContent = data.ram.percent.toFixed(1) + '%';
@@ -287,6 +558,25 @@
                 document.getElementById('disk-bar').style.width = data.disk.percent + '%';
                 document.getElementById('disk-used').textContent = formatBytes(data.disk.used);
                 document.getElementById('disk-total').textContent = formatBytes(data.disk.total);
+
+                // Network
+                document.getElementById('net-down').textContent = formatSpeed(data.network.recv_speed);
+                document.getElementById('net-up').textContent = formatSpeed(data.network.sent_speed);
+
+                // Processes
+                renderProcesses(data.processes);
+
+                // System info
+                document.getElementById('sys-cpu').textContent = data.system.cpu;
+                document.getElementById('sys-board').textContent = data.system.board;
+                document.getElementById('sys-bios').textContent = data.system.bios;
+                document.getElementById('sys-os').textContent = data.system.os;
+
+                // GPU
+                renderGPU(data.gpu);
+
+                // Disks
+                renderDisks(data.disks);
 
                 // Uptime
                 document.getElementById('uptime').textContent = formatUptime(data.uptime);
